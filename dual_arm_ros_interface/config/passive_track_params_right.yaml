@@ -1,0 +1,33 @@
+options:
+  filter_gain: 0.2
+
+# name:
+#   end_effector: iiwa_blue_link_grabber
+
+control:
+    dsGainPos: 1.0
+    lambda0Pos: 200.0 #50.0
+    lambda1Pos: 200.0 #50.0
+    dsGainOri: 3.0
+    lambda0Ori: 30 #15.0
+    lambda1Ori: 30 #15.0
+
+target:
+    pos: [0.35, 0.0, 0.78] #[0.35, 0.45, 0.78]
+    quat: [0.38, 0.92, 0.0, 0.0]
+
+null_space: 
+  stiffness: [50.0, 300.0, 40.0, 50.0, 15.0, 10.0, 10.]  #[50.0, 30.0, 40.0, 50.0, 15.0, 10.0, 10.0] 
+  damping: [5.0, 12.0, 5.0, 5.0, 2.0, 3.0 ,1.0] 
+  joints_pos: [0.13309765630029702, -0.10899856100638061, -0.09833336060477205, -1.5292836255710345, 2.3374699062386206, -1.7003911712707884, -0.08286790853450476]
+
+init_phase:
+  stiffness: [110., 60.5, 60.5, 33., 20.625, 10.7375, 6.75]
+  damping: [18.75, 22.5, 18.75, 22.5 , 6., 1.0, 0.6 ]
+
+recordings:
+  joint_pos: false
+  joint_vel: false
+  joint_torque: false
+  task_pose: false
+  task_vel: false

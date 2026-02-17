@@ -1,0 +1,31 @@
+robot_left:
+  nb_sample_bias_wrench: 50
+  ee_pose_topic: "/simo_track/robot_left/ee_pose"
+  ee_twist_topic: "/simo_track/robot_left/ee_velo"
+  base_pose_topic: "/simo_track/robot_left/pose"
+  ee_wrench_topic: "/iiwaLeft/iiwaLeft_FTS_topic"
+  joints_topic: "/iiwaLeft/joint_states"
+  send_desired_twist_topic: "/passive_control/iiwaLeft/des_twist"
+  send_desired_wrench_topic: "/passive_control/iiwaLeft/ext_force_moments"
+  
+robot_right:
+  nb_sample_bias_wrench: 50
+  ee_pose_topic: "/simo_track/robot_right/ee_pose"
+  ee_twist_topic: "/simo_track/robot_right/ee_velo"
+  base_pose_topic: "/simo_track/robot_right/pose"
+  ee_wrench_topic: "/iiwaRight/iiwaRight_FTS_topic"
+  joints_topic: "/iiwaRight/joint_states"
+  send_desired_twist_topic: "/passive_control/iiwaRight/des_twist"
+  send_desired_wrench_topic: "/passive_control/iiwaRight/ext_force_moments"
+  
+
+object:
+  pose_topic: "/simo_track/object_pose"
+  # sg_filter:
+  #   pos: [3, 3, 6] # [dim, order, window_length]
+  #   ori: [4, 3, 10] # [dim, order, window_length]
+
+target:
+  pose_topic: "/simo_track/target_pose"
+  sg_filter:
+    pos: [3, 3, 10] # [dim, order, window_length]

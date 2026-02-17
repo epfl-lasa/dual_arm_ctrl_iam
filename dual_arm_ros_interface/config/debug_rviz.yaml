@@ -1,0 +1,53 @@
+object:
+  pose: "debug/object_pose"
+  des_pose: "debug/object_des_pose"
+  grasp_point_left: "debug/grasp_point_left"
+  grasp_point_right: "debug/grasp_point_right"
+  xt_left: "debug/xt_left"
+  xt_right: "debug/xt_right"
+
+
+ee:
+  pose:
+    robot_left: "debug/ee_pose_left"
+    robot_right: "debug/ee_pose_right"
+  des_vel:
+    robot_left: "debug/des_vel_left"
+    robot_right: "debug/des_vel_right"
+  des_vel_impact:
+    robot_left: "debug/des_vel_impact_left"
+    robot_right: "debug/des_vel_impact_right"
+  wrench:
+    robot_left: "debug/des_wrench_left"
+    robot_right: "debug/des_wrench_right"
+
+modulation:
+  radial:
+    robot_left: "debug/modulation/radial_left"
+    robot_right: "debug/modulation/radial_right"
+
+contact:
+  state: "debug/contact_state"
+
+
+tilt:
+  tiling_point:
+    robot_left: "debug/tiling_point_left"
+    robot_right: "debug/tiling_point_right"
+  tiling_aux_point:
+    robot_left: "debug/tiling_aux_point_left"
+    robot_right: "debug/tiling_aux_point_right"
+  tiling_aux_side_point:
+    robot_left: "debug/tiling_aux_side_point_left"
+    robot_right: "debug/tiling_aux_side_point_right"
+  tilting_des_pose:
+    robot_left: "debug/tilting_des_pose_left"
+    robot_right: "debug/tilting_des_pose_right"
+
+regrab:
+  regrab_points:
+    robot_left: "debug/regrab_points_left"
+    robot_right: "debug/regrab_points_right"
+  retract_points:
+    robot_left: "debug/retract_points_left"
+    robot_right: "debug/retract_points_right"

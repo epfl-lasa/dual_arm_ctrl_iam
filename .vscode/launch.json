@@ -1,0 +1,15 @@
+{
+    // Use IntelliSense to learn about possible attributes.
+    // Hover to view descriptions of existing attributes.
+    // For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "ROS: Test Task",
+            "type": "ros",
+            "request": "launch",
+            "target": "/home/${ROS_USER}/ros_ws/src/dual_arm_ros_interface/launch/test_ros_interface.launch",
+            "preLaunchTask": "build debug",
+        }
+    ]
+}

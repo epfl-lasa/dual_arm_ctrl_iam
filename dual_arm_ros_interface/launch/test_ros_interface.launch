@@ -1,0 +1,19 @@
+<?xml version="1.0" ?>
+<launch>
+
+  <arg name="yaml_ros_file_name"    default="ros_interface_config.yaml"/>
+  <arg name="yaml_ctrl_file_name"    default="controller_config_sim.yaml"/>
+  <arg name="yaml_pregrab_file_name"    default="pregrab_sim.yaml"/>
+  <arg name="yaml_debug_file_name"    default="debug_rviz.yaml"/>
+  <arg name="debug_flag"    default="True"/>
+
+  <param name="yaml_ros_file_name"       value="$(arg yaml_ros_file_name)"    />
+  <param name="yaml_ctrl_file_name"       value="$(arg yaml_ctrl_file_name)"    />
+  <param name="yaml_pregrab_file_name"       value="$(arg yaml_pregrab_file_name)"    />
+  <param name="yaml_debug_file_name"       value="$(arg yaml_debug_file_name)"    />
+  <param name="debug_flag"       value="$(arg debug_flag)"    />
+  <node name="dual_arm_control_ros" pkg="dual_arm_ros_interface" type="dual_arm_control_ros"/>
+ 
+  <!-- <node pkg="dynamic_reconfigure" type="reconfigure_gui" name="reconfigure_gui" /> -->
+
+</launch>

@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<package format="2">
+    <name>dual_arm_utilities</name>
+    <version>1.0.0</version>
+    <description>dual_arm_utilities</description>
+
+
+    <maintainer email="micbombile@gmail.com">Michael Bombile</maintainer>
+    <maintainer email="elise.jeandupeux@example.com">Elise Jeandupeux</maintainer>
+
+    <license>MIT</license>
+    <buildtool_depend>catkin</buildtool_depend>
+
+    <depend>roscpp</depend>
+    <depend>std_msgs</depend>
+</package>

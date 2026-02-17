@@ -1,0 +1,36 @@
+
+async_motion:
+  gains:
+    position:
+      robot_right: [3.0, 3.0, 3.0]
+      robot_left: [3.0, 3.0, 3.0]
+    orientation:
+      robot_right: [3.0, 3.0, 3.0]
+      robot_left: [3.0, 3.0, 3.0]
+
+standby_pose:
+  position:   
+    robot_left: [0.35,  0.20, 0.80]
+    robot_right: [0.35,  -0.20, 0.80]
+  orientation: 
+    robot_left: [0.3827, -0.9239, 0.0, 0.0] # Scalar first
+    robot_right: [0.3827, 0.9239, 0.0, 0.0]
+
+limit_velocity:
+  linear:
+    robot_left: 1.4
+    robot_right: 1.4
+  angular:
+    robot_left: 4
+    robot_right: 4
+
+# Tools
+tool_offset_from_ee: 
+  robot_left: 0.115
+  robot_right: 0.115
+tool_offset_from_sensor:
+  robot_left: [0.0, 0.0, 0.08]
+  robot_right: [0.0, 0.0, 0.08]
+tool_mass: 
+  robot_left: 0.0
+  robot_right: 0.0

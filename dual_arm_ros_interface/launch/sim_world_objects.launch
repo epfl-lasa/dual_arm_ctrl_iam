@@ -1,0 +1,36 @@
+<?xml version="1.0" ?>
+<launch>
+
+  <arg name="table_position_left"      default="-y -0.65"/>
+  <arg name="table_position_right"      default="-y 0.65"/>
+
+  <arg name="paused" default="false"/>
+  <arg name="use_sim_time" default="true"/>
+  <arg name="gui" default="true"/>
+  <arg name="headless" default="false"/>
+  <arg name="debug" default="false"/>
+  <arg name="world_name" default="$(find iiwa_gazebo)/world/iiwa.world"/> 
+
+  <!-- box_on_pallet_05kg_side_026 - box_on_pallet_1kg_side_026 - box_on_pallet_1_5kg_side_026 box_on_pallet_2kg_side_026 -->
+  <arg name="object_to_grab" default="box_on_pallet_1kg_side_026"/> 
+
+  <!-- Loads the Gazebo world -->
+  <include file="$(find gazebo_ros)/launch/empty_world.launch">
+      <arg name="world_name" value="$(arg world_name)"/> 
+      <arg name="debug" value="$(arg debug)" />
+      <arg name="gui" value="$(arg gui)" />
+      <arg name="paused" value="$(arg paused)"/>
+      <arg name="use_sim_time" value="$(arg use_sim_time)"/>
+      <arg name="headless" value="$(arg headless)"/>
+  </include>
+
+  <!-- Tables -->
+  <node name="spawn_table_left" pkg="gazebo_ros" type="spawn_model" args="-file $(find sim_models_poses)/models/table_robot.sdf $(arg table_position_left) -sdf -model table1" />
+  <node name="spawn_table_right" pkg="gazebo_ros" type="spawn_model" args="-file $(find sim_models_poses)/models/table_robot.sdf $(arg table_position_right) -sdf -model table2" />
+
+
+  <!-- Object to grab -->
+  <include file="$(find sim_models_poses)/launch/sim_models_poses_dual_manipulation.launch">
+      <arg name="object_to_grab" value="$(arg object_to_grab)"/>
+  </include>
+</launch>

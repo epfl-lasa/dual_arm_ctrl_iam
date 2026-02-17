@@ -1,0 +1,150 @@
+
+obstacle_avoidance_ee:
+  min_distance: 0.09 #0.05
+
+async_motion:
+  gains:
+    position:
+      robot_left: [3.0, 3.0, 3.0]
+      robot_right: [3.0, 3.0, 3.0]
+    orientation:
+      robot_left: [3.0, 3.0, 3.0]
+      robot_right: [3.0, 3.0, 3.0]
+
+nominal_motion:
+  gains:
+    position:
+      absolute: [6.0, 6.0, 6.0] #[4.5, 4.5, 4.5]
+      relative: [10.0, 10.0, 10.0] #[50.0, 50.0, 50.0]
+    orientation:
+      absolute: [3.0, 3.0, 3.0]
+      relative: [12.0, 12.0, 12.0]
+      final: [4, 4, 4] #[12.0, 12.0, 12.0]
+
+modulation:
+  robot_motion:
+    activation_params:
+      delta: [0.12, 0.05, 0.015] # [radial, normal, tangent]
+      x_dist: [-0.12, -0.1, 0.03] # [radial, normal, tangent]
+      gain: [100.0, 150.0, 200.0] # [radial, normal, tangent]
+  object_motion:
+    activation_params:
+      delta: [0.175, 0.04, 0.02] # [radial, normal, tangent]
+      x_dist: [-0.035, -0.14, 0.07] # [radial, normal, tangent]
+      gain: [300.0, 300.0, 150.0] # [radial, normal, tangent]
+    modulation_mx:
+      stiffness: [-16, -24] # [impact_direction (tangent), other]
+
+standby_pose:
+  position:   
+    robot_left: [0.35,  0.20, 0.80]
+    robot_right: [0.35,  -0.20, 0.80]
+  orientation: 
+    robot_left: [0.5, -0.5, -0.5, -0.5] #[0.3827, -0.9239, 0.0, 0.0] # Scalar first
+    robot_right: [0.5, 0.5, 0.5, -0.5] #[0.3827, 0.9239, 0.0, 0.0]
+
+reach: 
+  type: "modulated" # "modulated" or "velNormImpact" or "nominal"
+  gains:
+    position:
+      absolute: [6.0, 6.0, 6.0]
+      relative: [8.0, 8.0, 8.0]
+  impact:
+    velocity_desired_norm: 0.45
+    max_angle: 40 # Degree
+
+release:
+  tolerance_done:
+    ee_pos: 0.02
+    object_pos: 0.035 # TODO For lift should be 0.08
+
+tasks:
+  lift:
+    position: [0.55, -0.00, 0.55]
+    orientation: [1.00, 0.00, 0.00, 0.00] # Scalar first
+    gains:
+      modulation:
+        absolute: [6.0, 6.0, 6.0]
+        relative: [24.0, 24.0, 24.0]
+      object:
+        position: [6.0, 6.0, 6.0]
+        orientation: [2.0, 2.0, 2.0]
+    # increment_lift_pos: false
+  place: 
+    position: [0.65, -0.12, 0.25]
+    orientation: [1.00, 0.00, 0.00, 0.00] # Scalar first
+    # height_via_point: 0.05
+  throw:
+    # Release position and orientation
+    position:            [0.65, -0.0, 0.60] 
+    orientation:         [1.00, 0.00, 0.00, 0.00] # Scalar first
+    des_linear_vel_norm: 0.85 # 0.2 #0.85
+    gains:
+      modulation:
+        absolute: [6.0, 6.0, 6.0]
+        relative: [8.0, 8.0, 8.0]
+    # releaseLinVel_dir:  [1.00, -0.0, 0.50] 
+    # releaseAngVel:      [0.00, 0.00, 0.00]
+    # restPos:            [0.50, 0.15, 0.30]
+    # restOrient:         [1.00, 0.00, 0.00, 0.00] 
+    # increment_release_pos: false
+    # dual_angular_limit: [0.20, 0.20, 0.20] 
+
+wrench:
+  damping_eigen_val: 150
+  qp_generated: false
+  no_qp:
+    target_force: 45.0
+  qp:
+    minimum_force_z: 30.0
+    minimum_force_normal: 30.0
+    maximum_force_normal: 45.0
+
+contact:
+  tolerance_distance_grapsing_point: 0.055
+  tolerance_distance_absolute: 0.065
+  moving_window_size_normal_force: 10
+  normal_force_threshold_to_contat: 5.0
+
+limit_velocity:
+  linear:
+    robot_left: 1.4
+    robot_right: 1.4
+    object: 1.15
+  angular:
+    robot_left: 4
+    robot_right: 4
+    object: 4
+
+# Tools
+tool:
+  offset_from_ee:
+    robot_left: 0.115
+    robot_right: 0.115
+  offset_from_sensor:
+    robot_left: [0.0, 0.0, 0.08]
+    robot_right: [0.0, 0.0, 0.08]
+  mass: 
+    robot_left: 0.420 # Used for wrenches (and contact detection)
+    robot_right: 0.420 # Used for wrenches (and contact detection)
+
+
+object:
+  sg_filter:
+    position: [3, 3, 6] # [dim, order, window_length]
+    orientation: [4, 3, 10] # [dim, order, window_length]
+
+  name : "cubicBoxSim_1kg" 
+  grasp_offset_left: [0.0, 0.0, 0.0]
+  grasp_offset_right: [0.0, 0.0, 0.0]
+  # Object type
+  cubicBoxSim_1kg :       
+    dimension:  [0.26, 0.26, 0.26]
+    grasp_offset_left: [0.0, 0.0, 0.0]
+    grasp_offset_right: [0.0, 0.0, 0.0]
+    mass: 1
+  cubicBoxSim_2kg :       
+    dimension:  [0.26, 0.26, 0.26]
+    grasp_offset_left: [0.0, 0.0, 0.0]
+    grasp_offset_right: [0.0, 0.0, 0.0]
+    mass: 2 
